@@ -38,7 +38,6 @@ final-check: lint clippy
   if [ ! -f Cargo.toml ]; then
     cd {{invocation_directory()}}
   fi
-  cargo test --doc
   just test
 
 
@@ -49,8 +48,7 @@ format:
   if [ ! -f Cargo.toml ]; then
     cd {{invocation_directory()}}
   fi
-  cargo fmt --all
-  nixpkgs-fmt $(echo **.nix)
+  treefmt
 
 
 # run lints (git pre-commit hook)
@@ -78,6 +76,21 @@ watch *ARGS="-x run":
     cd {{invocation_directory()}}
   fi
   env RUST_LOG=${RUST_LOG:-debug} cargo watch {{ARGS}}
+
+
+# scan the project with ast-grep rules
+ast-grep *ARGS="":
+  ast-grep scan --config sgconfig.yml {{ARGS}}
+
+
+# run cargo-crap on the workspace
+crap *ARGS="--workspace":
+  #!/usr/bin/env bash
+  set -euo pipefail
+  if [ ! -f Cargo.toml ]; then
+    cd {{invocation_directory()}}
+  fi
+  cargo-crap {{ARGS}}
 
 
 # run `cargo clippy` on everything

@@ -7,7 +7,7 @@ let
 
     options = {
 
-      enable = mkEnableOption (lib.mdDoc "perfit");
+      enable = mkEnableOption "perfit";
 
       user = mkOption {
         type = types.str;
@@ -29,7 +29,7 @@ let
 
       extraEnvironment = mkOption {
         type = types.attrsOf types.str;
-        description = lib.mdDoc "Extra Environment variables to pass to the perfitd.";
+        description = "Extra Environment variables to pass to the perfitd.";
         default = {
           RUST_BACKTRACE = "1";
         };
@@ -43,7 +43,7 @@ let
         type = types.nullOr types.package;
         default = pkgs.perfitd or null;
         defaultText = lib.literalExpression "pkgs.perfit (after available)";
-        description = lib.mdDoc ''
+        description = ''
           Package of the perfitd to use.
         '';
       };
@@ -51,25 +51,25 @@ let
       openFirewall = mkOption {
         type = types.bool;
         default = false;
-        description = lib.mdDoc "Opens port in firewall for perfitd's p2p port";
+        description = "Opens port in firewall for perfitd's p2p port";
       };
 
       port = mkOption {
         type = types.port;
         default = 5050;
-        description = lib.mdDoc "Port to bind on for p2p connections from peers";
+        description = "Port to bind on for p2p connections from peers";
       };
       bind = mkOption {
         type = types.str;
         default = "[::1]";
-        description = lib.mdDoc "Address to bind on for p2p connections from peers";
+        description = "Address to bind on for p2p connections from peers";
       };
 
       dataDir = mkOption {
         type = types.str;
         default = "/var/lib/perfitd/";
         readOnly = true;
-        description = lib.mdDoc ''
+        description = ''
           Path to the data dir perfitd will use to store its data.
           Note that due to using the DynamicUser feature of systemd, this value should not be changed
           and is set to be read only.
@@ -79,7 +79,7 @@ let
       rootAccessTokenFile = mkOption {
         type = types.nullOr types.str;
         default = null;
-        description = lib.mdDoc ''
+        description = ''
           If set PERFITD_ROOT_ACCESS_TOKEN will be set to the value in that file.
         '';
       };
@@ -91,7 +91,7 @@ in
     services.perfitd = mkOption {
       type = types.attrsOf (types.submodule perfitdOpts);
       default = { };
-      description = lib.mdDoc "Specification of one or more perfitd instances.";
+      description = "Specification of one or more perfitd instances.";
     };
   };
 
